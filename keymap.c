@@ -262,7 +262,7 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 }
 
 void keyboard_post_init_user(void) {
-   set_single_persistent_default_layer();
+   set_single_persistent_default_layer(_BASE);
 }
 
 
