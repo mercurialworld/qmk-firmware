@@ -1,8 +1,8 @@
 #include QMK_KEYBOARD_H
 
-/***********
-* Mod-taps *
-***********/
+/***************
+ MARK: Mod-taps
+***************/
 // Colemak RH homerow
 #define SFT_N RSFT_T(KC_N)
 #define CTL_E RCTL_T(KC_E)
@@ -13,37 +13,27 @@
 #define SFT_J RSFT_T(KC_J)
 #define CTL_K RCTL_T(KC_K)
 #define ALT_L RALT_T(KC_L)
-#define META_SCLN RGUI_T(KC_SCLN)
+#define MTA_SCL RGUI_T(KC_SCLN)
 
 // Esc/Ctrl mod-tap
 #define ESC_CTL LCTL_T(KC_ESC)
 
 
-/*************************
-* Layer tap-hold toggles *
-*************************/
-#define SPC_NAV LT(_NAV, KC_SPC)
-#define ESC_MED LT(_MEDIA, KC_ESC)
-#define ENT_SYM LT(_SYMBOL, KC_ENT)
-#define TAB_NUM LT(_NUM, KC_TAB)
-#define DEL_FUN LT(_FUN, KC_DEL)
-
-
-/**********************
-* Clipboard shortcuts *
-***********************/
-#define NAV_COPY LCTL(KC_C)
-#define NAV_PSTE LCTL(KC_V)
-#define NAV_UNDO LCTL(KC_Z)
-#define NAV_REDO LCTL(KC_Y)
+/**************************
+ MARK: Clipboard shortcuts 
+**************************/
+#define NAV_CPY LCTL(KC_C)
+#define NAV_PST LCTL(KC_V)
+#define NAV_UND LCTL(KC_Z)
+#define NAV_RDO LCTL(KC_Y)
 #define NAV_CUT  LCTL(KC_X)
 
 
-/*********
-* Layers *
-*********/
+/*************
+ MARK: Layers 
+*************/
 enum custom_layers {
-    _COLEMAK = 0,
+    _BASE = 0,
     _QWERTY,
     _NAV,
     _MEDIA,
@@ -53,20 +43,24 @@ enum custom_layers {
 };
 
 
-/******************
-* Custom keycodes *
-******************/
-enum custom_keycodes {
-    KBD_TOGG = SAFE_RANGE,
-};
+/*****************************
+ MARK: Layer hold/toggles
+*****************************/
+#define SPC_NAV LT(_NAV, KC_SPC)
+#define ESC_MED LT(_MEDIA, KC_ESC)
+#define ENT_SYM LT(_SYMBOL, KC_ENT)
+#define TAB_NUM LT(_NUM, KC_TAB)
+#define DEL_FUN LT(_FUN, KC_DEL)
+
+#define QWERTY TG(_QWERTY)
 
 
-/***********
-* Encoder *
-***********/
+/**************
+ MARK: Encoder 
+**************/
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [_COLEMAK] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [_BASE] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [_QWERTY] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [_NAV] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [_MEDIA] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
@@ -76,19 +70,32 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 };
 #endif
 
-/**********
-* Keymaps *
-**********/
+
+/*********************
+ MARK: Encoder Button 
+*********************/
+// ok i'm aware a keyboard is meant to be pressed with fingers
+// i couldn't find a suitable name for this lmfao
+#if defined(ENCODER_MAP_ENABLE)
+#define R_YUBI KC_MUTE
+#else
+#define R_YUBI KC_RALT
+#endif
+
+
+/**************
+ MARK: Keymaps
+**************/
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_COLEMAK] = LAYOUT(
+    [_BASE] = LAYOUT(
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
-        KC_GRV,   KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
+        KC_GRV,   KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    QWERTY,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
         KC_TAB,  KC_Q,    KC_W,    KC_F,    KC_P,    KC_G,                               KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSLS,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
         ESC_CTL, KC_A,    KC_R,    KC_S,    KC_T,    KC_D,                               KC_H,    SFT_N,   CTL_E,   ALT_I,   META_O,  KC_QUOT,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_ENT,           KC_MUTE, KC_K,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
+        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,   KC_LCTL,           R_YUBI,  KC_K,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
     //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                       ESC_MED, SPC_NAV, TAB_NUM,                   ENT_SYM, KC_BSPC, DEL_FUN
     //                               └────────┴────────┴────────┘                 └────────┴────────┴────────┘
@@ -96,15 +103,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_QWERTY] = LAYOUT(
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
-        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
+       _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                               KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSLS,
+       _______,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                               KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,   _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-        ESC_CTL, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                               KC_H,    SFT_J,   CTL_K,   ALT_L, META_SCLN, KC_QUOT,
+       _______,  KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                               KC_H,    SFT_J,   CTL_K,   ALT_L,  MTA_SCL, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-        KC_LSFT, KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_ENT,           KC_MUTE, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
+       _______,  KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,   _______,          _______,  KC_N,    KC_M,   KC_COMM, KC_DOT,  KC_SLSH, _______,
     //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                      ESC_MED, SPC_NAV, TAB_NUM,                   ENT_SYM, KC_BSPC, DEL_FUN
+                                      _______, _______, _______,                   _______, _______, _______
     //                               └────────┴────────┴────────┘                 └────────┴────────┴────────┘
     ),
 
@@ -112,7 +119,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
        _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-       _______, _______, _______, _______, _______, _______,                            NAV_REDO,NAV_PSTE,NAV_COPY,NAV_CUT,NAV_UNDO, _______,
+       _______, _______, _______, _______, _______, _______,                            NAV_RDO, NAV_PST, NAV_CPY, NAV_CUT, NAV_UND, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, CG_TOGG,                            KC_LEFT, KC_DOWN,  KC_UP,  KC_RGHT, KC_CAPS,  _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
@@ -126,7 +133,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
        _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-       _______, _______, _______, _______, _______, _______,                            RGB_MOD, RGB_HUI, RGB_SAI, RGB_VAI, RGB_TOG, _______,
+       _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, _______,                            _______, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
@@ -168,7 +175,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
        _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-       _______, KC_F12,   KC_F7,   KC_F8,   KC_F9,  KC_PSCR,                            _______, _______, _______, _______, _______, KBD_TOGG,
+       _______, KC_F12,   KC_F7,   KC_F8,   KC_F9,  KC_PSCR,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
        _______, KC_F11,   KC_F4,   KC_F5,   KC_F6,  KC_SCRL,                            _______, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
@@ -179,21 +186,86 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 };
 
-/***********************
-* Custom key processes *
-***********************/
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch(keycode) {
-        case KBD_TOGG:
-            if (record->event.pressed) {
-                int newLayer = layer_state_is(_COLEMAK) ? _QWERTY : _COLEMAK;
-                set_single_persistent_default_layer(newLayer);
-                layer_move(newLayer);
-            }
-            return false;
+/*************** 
+ MARK: Colours!
+***************/
+#define HSV_FOCUS_PINK 232,87,243
+#define HSV_FOCUS_BLUE 163,132,214
+#define HSV_FRMX_PURPLE 182,109,248
+#define HSV_FRMX_WHITE 212,8,255
+#define HSV_RUDE_GRASS 64,80,146
+#define HSV_RUDE_BROWN 20,83,172
+#define HSV_RUDE_BLUE 142,139,253
+#define HSV_LEMON_YELLOW 29,103,238
+
+bool rgb_matrix_indicators_user() {
+   hsv_t hsv = rgb_matrix_get_hsv();
+
+   switch (get_highest_layer(layer_state | default_layer_state)) {
+      case _BASE:
+         hsv = (hsv_t){HSV_FOCUS_PINK};
+         break;
+      case _QWERTY:
+         hsv = (hsv_t){HSV_FOCUS_BLUE};
+         break;
+      case _NAV:
+         hsv = (hsv_t){HSV_RUDE_GRASS};
+         break;
+      case _MEDIA:
+         hsv = (hsv_t){HSV_RUDE_BROWN};
+         break;
+      case _SYMBOL:
+         hsv = (hsv_t){HSV_LEMON_YELLOW};
+         break;
+      case _NUM:
+         hsv = (hsv_t){HSV_FRMX_PURPLE};
+         break;     
+      case _FUN:
+         hsv = (hsv_t){HSV_RUDE_BLUE};
+         break;     
+      default:
+         break;
+   }
+
+   // brightness limits so the KB doesn't crash
+   if (hsv.v > rgb_matrix_get_val()) {
+      hsv.v = rgb_matrix_get_val();
+   }
+  
+   rgb_t rgb = hsv_to_rgb(hsv);
+   rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
+
+   return false;
+}
+
+
+/*******************
+ MARK: OS Detection
+*******************/
+
+// [TODO] make this work
+bool process_detected_host_os_user(os_variant_t detected_os) {
+    if (is_keyboard_master()) {
+        
+        switch (detected_os) {
+            case OS_IOS:
+            case OS_MACOS:
+                keymap_config.swap_lctl_lgui = true;
+                break;
+            default:
+                keymap_config.swap_lctl_lgui = false;
+                break;
+        }
     }
+
     return true;
 }
+
+void keyboard_post_init_user(void) {
+   set_single_persistent_default_layer();
+}
+
+
 
 /* Iris keyboard for easy copy-pasting
 //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐

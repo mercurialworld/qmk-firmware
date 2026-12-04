@@ -1,4 +1,4 @@
-// Copyright 2023 Reese Dominguez (@fenreese)
+// Copyright 2023 Empoleon (@mercurialworld)
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #pragma once
@@ -8,5 +8,14 @@
 // #define TAPPING_TERM 175
 // #define TAPPING_TERM_PER_KEY
 
+#define MASTER_LEFT
+
 // combo
 #define COMBO_TERM 40
+
+// lights
+#define SPLIT_LAYER_STATE_ENABLE
+
+// OS detection
+#define OS_DETECTION_KEYBOARD_RESET
+#define OS_DETECTION_SINGLE_REPORT
