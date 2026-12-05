@@ -7,7 +7,6 @@
 // In other words, am I on an Apple device?
 bool ctrl_meta_switched = false;
 
-
 /***************
  MARK: Mod-taps
 ***************/
@@ -26,30 +25,10 @@ bool ctrl_meta_switched = false;
 // Esc/Ctrl mod-tap
 #define ESC_CTL LCTL_T(KC_ESC)
 
-
-/**************************
- MARK: Clipboard shortcuts
-**************************/
-// #define NAV_CPY LCTL(KC_C)
-// #define NAV_PST LCTL(KC_V)
-// #define NAV_UND LCTL(KC_Z)
-// #define NAV_RDO LCTL(KC_Y)
-// #define NAV_CUT LCTL(KC_X)
-
-
 /*************
  MARK: Layers
 *************/
-enum custom_layers {
-    _BASE = 0,
-    _QWERTY,
-    _NAV,
-    _MEDIA,
-    _SYMBOL,
-    _NUM,
-    _FUN
-};
-
+enum custom_layers { _BASE = 0, _QWERTY, _NAV, _MEDIA, _SYMBOL, _NUM, _FUN };
 
 /*****************************
  MARK: Layer hold/toggles
@@ -62,22 +41,15 @@ enum custom_layers {
 
 #define QWERTY TG(_QWERTY)
 
-
 /**************
  MARK: Encoder
 **************/
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
-    [_BASE] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_QWERTY] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_NAV] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_MEDIA] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_SYMBOL] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_NUM] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
-    [_FUN] = { ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [_BASE] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},   [_QWERTY] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)}, [_NAV] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)}, [_MEDIA] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_SYMBOL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)}, [_NUM] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},    [_FUN] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
 };
 #endif
-
 
 /*********************
  MARK: Encoder Button
@@ -85,119 +57,120 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 // ok i'm aware a keyboard is meant to be pressed with fingers
 // i couldn't find a suitable name for this lmfao
 #if defined(ENCODER_MAP_ENABLE)
-#define R_YUBI KC_MUTE
+#    define R_YUBI KC_MUTE
 #else
-#define R_YUBI KC_RALT
+#    define R_YUBI KC_RALT
 #endif
 
 /*************
  MARK: Macros
 *************/
 enum custom_keycodes {
-   NAV_CPY = SAFE_RANGE,
-   NAV_PST,
-   NAV_UND,
-   NAV_RDO,
-   NAV_CUT,
-   CGUI_TG,
+    NAV_CPY = SAFE_RANGE,
+    NAV_PST,
+    NAV_UND,
+    NAV_RDO,
+    NAV_CUT,
+    CGUI_TG,
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-   switch (keycode) {
-      // ctrl key becomes meta
-      case CTL_E:
-      case CTL_K:
-      // [TODO] this for meta key
-         if (!record->tap.count && record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_DOWN(X_LGUI));
-            } else {
-               SEND_STRING(SS_DOWN(X_LCTL));
+    switch (keycode) {
+        // ctrl key becomes meta
+        case CTL_E:
+        case CTL_K:
+            // [TODO] this for meta key
+            if (!record->tap.count && record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_DOWN(X_LGUI));
+                } else {
+                    SEND_STRING(SS_DOWN(X_LCTL));
+                }
+            } else if (!record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_UP(X_LGUI));
+                } else {
+                    SEND_STRING(SS_UP(X_LCTL));
+                }
             }
-         } else if (!record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_UP(X_LGUI));
-            } else {
-               SEND_STRING(SS_UP(X_LCTL));
+            break;
+        // meta key becomes ctrl
+        case META_O:
+        case MTA_SCL:
+            if (!record->tap.count && record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_DOWN(X_LCTL));
+                } else {
+                    SEND_STRING(SS_DOWN(X_LGUI));
+                }
+            } else if (!record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_UP(X_LCTL));
+                } else {
+                    SEND_STRING(SS_UP(X_LGUI));
+                }
             }
-         }
-         break;
-      // meta key becomes ctrl
-      case META_O:
-      case MTA_SCL:
-         if (!record->tap.count && record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_DOWN(X_LCTL));
-            } else {
-               SEND_STRING(SS_DOWN(X_LGUI));
+            break;
+        // empy do you even use the nav layer shortcuts
+        case NAV_CPY:
+            if (record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_LGUI("c"));
+                } else {
+                    SEND_STRING(SS_LCTL("c"));
+                }
             }
-         } else if (!record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_UP(X_LCTL));
-            } else {
-               SEND_STRING(SS_UP(X_LGUI));
+            break;
+        case NAV_PST:
+            if (record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_LGUI("v"));
+                } else {
+                    SEND_STRING(SS_LCTL("v"));
+                }
             }
-         }
-         break;
-      // empy do you even use the nav layer shortcuts
-      case NAV_CPY:
-         if (record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_LGUI("c"));
-            } else {
-               SEND_STRING(SS_LCTL("c"));
+            break;
+        case NAV_UND:
+            if (record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_LGUI("z"));
+                } else {
+                    SEND_STRING(SS_LCTL("z"));
+                }
             }
-         }
-         break;
-      case NAV_PST:
-         if (record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_LGUI("v"));
-            } else {
-               SEND_STRING(SS_LCTL("v"));
+            break;
+        case NAV_RDO:
+            if (record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_LGUI("y"));
+                } else {
+                    SEND_STRING(SS_LCTL("y"));
+                }
             }
-         }
-         break;
-      case NAV_UND:
-         if (record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_LGUI("z"));
-            } else {
-               SEND_STRING(SS_LCTL("z"));
+            break;
+        case NAV_CUT:
+            if (record->event.pressed) {
+                if (ctrl_meta_switched) {
+                    SEND_STRING(SS_LGUI("x"));
+                } else {
+                    SEND_STRING(SS_LCTL("x"));
+                }
             }
-         }
-         break;
-      case NAV_RDO:
-         if (record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_LGUI("y"));
-            } else {
-               SEND_STRING(SS_LCTL("y"));
+            break;
+        case CGUI_TG:
+            if (record->event.pressed) {
+                ctrl_meta_switched = !ctrl_meta_switched;
             }
-         }
-         break;
-      case NAV_CUT:
-         if (record->event.pressed) {
-            if (ctrl_meta_switched) {
-               SEND_STRING(SS_LGUI("x"));
-            } else {
-               SEND_STRING(SS_LCTL("x"));
-            }
-         }
-         break;
-      case CGUI_TG:
-         if (record->event.pressed) {
-            ctrl_meta_switched = !ctrl_meta_switched;
-         }
-         return false;
-   }
+            return false;
+    }
 
-   return true;
+    return true;
 }
 
 /**************
  MARK: Keymaps
 **************/
+// clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_BASE] = LAYOUT(
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
@@ -231,7 +204,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
        _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-       _______, _______, _______, _______, _______, _______,                            NAV_RDO, NAV_PST, NAV_CPY, NAV_CUT, NAV_UND, _______,
+    //                                                                                    yank     undo                      paste
+       _______, _______, _______, _______, _______, _______,                            NAV_CPY, NAV_UND, NAV_RDO, NAV_CUT, NAV_PST, _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, CGUI_TG,                            KC_LEFT, KC_DOWN,  KC_UP,  KC_RGHT, KC_CAPS,  _______,
     //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
@@ -297,69 +271,79 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //                               └────────┴────────┴────────┘                 └────────┴────────┴────────┘
     ),
 };
+// clang-format on
 
 /***************
  MARK: Colours!
 ***************/
-#define HSV_FOCUS_PINK 232,87,243
-#define HSV_FOCUS_BLUE 163,132,214
-#define HSV_FRMX_PURPLE 182,109,248
-#define HSV_FRMX_WHITE 212,8,255
-#define HSV_RUDE_GRASS 64,80,146
-#define HSV_RUDE_BROWN 20,83,172
-#define HSV_RUDE_BLUE 142,139,253
-#define HSV_LEMON_YELLOW 29,103,238
+#define HSV_FOCUS_PINK 232, 87, 243
+#define HSV_FOCUS_BLUE 163, 132, 214
+#define HSV_FRMX_PURPLE 182, 109, 248
+#define HSV_RUDE_GRASS 64, 80, 146
+#define HSV_RUDE_BROWN 20, 83, 172
+#define HSV_RUDE_BLUE 142, 139, 253
+#define HSV_LEMON_YELLOW 29, 103, 238
+#define HSV_PIP_YELLOW 33, 147, 240
 
 bool rgb_matrix_indicators_user() {
-   hsv_t hsv = rgb_matrix_get_hsv();
+    hsv_t hsv     = rgb_matrix_get_hsv();
+    hsv_t key_hsv = (hsv_t){HSV_PIP_YELLOW};
 
-   // change colour based on active layer
-   switch (get_highest_layer(layer_state | default_layer_state)) {
-      case _BASE:
-         hsv = (hsv_t){HSV_FOCUS_PINK};
-         break;
-      case _QWERTY:
-         hsv = (hsv_t){HSV_FOCUS_BLUE};
-         break;
-      case _NAV:
-         hsv = (hsv_t){HSV_RUDE_GRASS};
-         break;
-      case _MEDIA:
-         hsv = (hsv_t){HSV_RUDE_BROWN};
-         break;
-      case _SYMBOL:
-         hsv = (hsv_t){HSV_LEMON_YELLOW};
-         break;
-      case _NUM:
-         hsv = (hsv_t){HSV_FRMX_PURPLE};
-         break;
-      case _FUN:
-         hsv = (hsv_t){HSV_RUDE_BLUE};
-         break;
-      default:
-         break;
-   }
+    // change colour based on active layer
+    switch (get_highest_layer(layer_state | default_layer_state)) {
+        case _BASE:
+            hsv = (hsv_t){HSV_FOCUS_PINK};
+            break;
+        case _QWERTY:
+            hsv = (hsv_t){HSV_FOCUS_BLUE};
+            break;
+        case _NAV:
+            hsv = (hsv_t){HSV_RUDE_GRASS};
+            break;
+        case _MEDIA:
+            hsv = (hsv_t){HSV_RUDE_BROWN};
+            break;
+        case _SYMBOL:
+            hsv = (hsv_t){HSV_LEMON_YELLOW};
+            break;
+        case _NUM:
+            hsv = (hsv_t){HSV_FRMX_PURPLE};
+            break;
+        case _FUN:
+            hsv = (hsv_t){HSV_RUDE_BLUE};
+            break;
+        default:
+            break;
+    }
 
-   // brightness limits so the KB doesn't crash
-   if (hsv.v > rgb_matrix_get_val()) {
-      hsv.v = rgb_matrix_get_val();
-   }
+    // brightness limits so the KB doesn't crash
+    if (hsv.v > rgb_matrix_get_val()) {
+        hsv.v = rgb_matrix_get_val();
+    }
 
-   rgb_t rgb = hsv_to_rgb(hsv);
-   rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
+    key_hsv.v = rgb_matrix_get_val();
 
-   return false;
+    rgb_t rgb = hsv_to_rgb(hsv);
+    rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
+
+    // individual key light overrides
+    rgb_t key_rgb = hsv_to_rgb(key_hsv);
+
+    // ctrl/meta switch
+    if (IS_LAYER_ON(_NAV) && ctrl_meta_switched) {
+        // index 20 is the toggle key pos (i think)
+        rgb_matrix_set_color(20, key_rgb.r, key_rgb.g, key_rgb.b);
+    }
+
+    return false;
 }
-
 
 /*******************
  MARK: OS Detection
 *******************/
-
 // [TODO] make this work
 bool process_detected_host_os_user(os_variant_t detected_os) {
     if (is_keyboard_master()) {
-
         switch (detected_os) {
             case OS_IOS:
             case OS_MACOS:
@@ -375,10 +359,12 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 }
 
 void keyboard_post_init_user(void) {
-   set_single_persistent_default_layer(_BASE);
+    set_single_persistent_default_layer(_BASE);
 }
 
-
+/******************
+ MARK: Other stuff
+******************/
 
 /* Iris keyboard for easy copy-pasting
 //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
