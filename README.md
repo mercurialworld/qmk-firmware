@@ -1,3 +1,7 @@
+# I HAVE MOVED TO A USERSPACE INSTEAD, THIS WILL BE ARCHIVED
+
+https://github.com/mercurialworld/qmk_userspace
+
 # mercurialworld's Iris (SE Rev. 7 | CE Rev. 1) layout
 
 QMK layout files for the Iris [SE Rev. 7](https://keeb.io/products/iris-se) (with a right side encoder) and the [CE Rev. 1](https://keeb.io/products/iris-ce). 
