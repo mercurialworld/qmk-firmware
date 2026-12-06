@@ -1,15 +1,22 @@
 #include QMK_KEYBOARD_H
+#include "print.h"
 
 /****************
  MARK: Variables
 ****************/
+
 // Do I need to switch the positions of Ctrl and Win/Cmd?
 // In other words, am I on an Apple device?
 bool ctrl_meta_switched = false;
 
+// Which of the RH homerow keys are pressed down?
+// 8-bit integer, in order from left -> right: JKL; or NEIO.
+uint8_t homerow_held = 0;
+
 /***************
  MARK: Mod-taps
 ***************/
+
 // Colemak RH homerow
 #define SFT_N RSFT_T(KC_N)
 #define CTL_E LT(0, KC_E)
@@ -28,22 +35,29 @@ bool ctrl_meta_switched = false;
 /*************
  MARK: Layers
 *************/
+
+// Keyboard layers
 enum custom_layers { _BASE = 0, _QWERTY, _NAV, _MEDIA, _SYMBOL, _NUM, _FUN };
 
 /*****************************
  MARK: Layer hold/toggles
 *****************************/
+
+// Thumb keys
 #define SPC_NAV LT(_NAV, KC_SPC)
 #define ESC_MED LT(_MEDIA, KC_ESC)
 #define ENT_SYM LT(_SYMBOL, KC_ENT)
 #define TAB_NUM LT(_NUM, KC_TAB)
 #define DEL_FUN LT(_FUN, KC_DEL)
 
+// Whatever's on the Backspace key
 #define QWERTY TG(_QWERTY)
 
 /**************
  MARK: Encoder
 **************/
+
+// Do I even need this still?
 #if defined(ENCODER_MAP_ENABLE)
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},   [_QWERTY] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)}, [_NAV] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)}, [_MEDIA] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
@@ -54,6 +68,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 /*********************
  MARK: Encoder Button
 *********************/
+
 // ok i'm aware a keyboard is meant to be pressed with fingers
 // i couldn't find a suitable name for this lmfao
 #if defined(ENCODER_MAP_ENABLE)
@@ -76,25 +91,46 @@ enum custom_keycodes {
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        // ctrl key becomes meta
+        // shift
+        case SFT_N:
+        case SFT_J:
+            if (!record->tap.count && record->event.pressed) {
+                homerow_held |= (1 << 3);
+            } else {
+                homerow_held &= ~(1 << 3);
+            }
+            break;
+        // ctrl/meta
         case CTL_E:
         case CTL_K:
-            // [TODO] this for meta key
             if (!record->tap.count && record->event.pressed) {
                 if (ctrl_meta_switched) {
                     SEND_STRING(SS_DOWN(X_LGUI));
                 } else {
                     SEND_STRING(SS_DOWN(X_LCTL));
                 }
+
+                homerow_held |= (1 << 2);
             } else if (!record->event.pressed) {
                 if (ctrl_meta_switched) {
                     SEND_STRING(SS_UP(X_LGUI));
                 } else {
                     SEND_STRING(SS_UP(X_LCTL));
                 }
+
+                homerow_held &= ~(1 << 2);
             }
             break;
-        // meta key becomes ctrl
+        // alt/option
+        case ALT_I:
+        case ALT_L:
+            if (!record->tap.count && record->event.pressed) {
+                homerow_held |= (1 << 1);
+            } else {
+                homerow_held &= ~(1 << 1);
+            }
+            break;
+        // meta/ctrl
         case META_O:
         case MTA_SCL:
             if (!record->tap.count && record->event.pressed) {
@@ -103,12 +139,16 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 } else {
                     SEND_STRING(SS_DOWN(X_LGUI));
                 }
+
+                homerow_held |= (1);
             } else if (!record->event.pressed) {
                 if (ctrl_meta_switched) {
                     SEND_STRING(SS_UP(X_LCTL));
                 } else {
                     SEND_STRING(SS_UP(X_LGUI));
                 }
+
+                homerow_held &= ~(1);
             }
             break;
         // empy do you even use the nav layer shortcuts
@@ -287,12 +327,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 bool rgb_matrix_indicators_user() {
     hsv_t hsv     = rgb_matrix_get_hsv();
-    hsv_t key_hsv = (hsv_t){HSV_PIP_YELLOW};
+    hsv_t key_hsv = (hsv_t){HSV_FOCUS_PINK};
+
+    uint8_t highest_layer = get_highest_layer(layer_state | default_layer_state);
 
     // change colour based on active layer
-    switch (get_highest_layer(layer_state | default_layer_state)) {
+    switch (highest_layer) {
         case _BASE:
-            hsv = (hsv_t){HSV_FOCUS_PINK};
+            hsv = (hsv_t){HSV_PIP_YELLOW};
             break;
         case _QWERTY:
             hsv = (hsv_t){HSV_FOCUS_BLUE};
@@ -335,13 +377,24 @@ bool rgb_matrix_indicators_user() {
         rgb_matrix_set_color(20, key_rgb.r, key_rgb.g, key_rgb.b);
     }
 
+    // row 7, 4-1 (indices 52-49)
+    // [TODO] figure out why this won't work
+    if (highest_layer < 2) {
+        for (int x = 0; x < 4; x++) {
+            if (homerow_held && homerow_held & (1 << x)) {
+                uint8_t idx = 49 + x;
+                uprintf("light %d R: %d G: %d B: %d\n", idx, key_rgb.r, key_rgb.g, key_rgb.b);
+                rgb_matrix_set_color(idx, key_rgb.r, key_rgb.g, key_rgb.b);
+            }
+        }
+    }
+
     return false;
 }
 
 /*******************
  MARK: OS Detection
 *******************/
-// [TODO] make this work
 bool process_detected_host_os_user(os_variant_t detected_os) {
     if (is_keyboard_master()) {
         switch (detected_os) {
@@ -360,6 +413,8 @@ bool process_detected_host_os_user(os_variant_t detected_os) {
 
 void keyboard_post_init_user(void) {
     set_single_persistent_default_layer(_BASE);
+    debug_enable=true;
+    debug_matrix=true;
 }
 
 /******************
