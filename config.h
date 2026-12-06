@@ -4,7 +4,7 @@
 #pragma once
 
 // tapdance
-// #define EE_HANDS
+#define EE_HANDS
 // #define TAPPING_TERM 175
 // #define TAPPING_TERM_PER_KEY
 
@@ -15,6 +15,8 @@
 
 // lights
 #define SPLIT_LAYER_STATE_ENABLE
+#define SPLIT_LED_STATE_ENABLE
+#define SPLIT_MODS_ENABLE
 
 // OS detection
 #define OS_DETECTION_KEYBOARD_RESET

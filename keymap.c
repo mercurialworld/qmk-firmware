@@ -378,11 +378,10 @@ bool rgb_matrix_indicators_user() {
     }
 
     // row 7, 4-1 (indices 52-49)
-    // [TODO] figure out why this won't work
     if (highest_layer < 2) {
         for (int x = 0; x < 4; x++) {
             if (homerow_held && homerow_held & (1 << x)) {
-                uint8_t idx = 49 + x;
+                uint8_t idx = 50 + x;
                 uprintf("light %d R: %d G: %d B: %d\n", idx, key_rgb.r, key_rgb.g, key_rgb.b);
                 rgb_matrix_set_color(idx, key_rgb.r, key_rgb.g, key_rgb.b);
             }
